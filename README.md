@@ -1,7 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="ESP32 Multi-Sensor Forest Fire Early Warning System" src="assets/header-light.svg" width="880">
+</picture>
+
 # ESP32 Multi-Sensor Forest Fire Early Warning Hardware
 
 [![Multi-Sensor Fusion Alarm CI](https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/workflows/ci.yml)
-[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#work-forest-fire)
+[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#work-forest-fire)
 
 Standalone embedded fire early warning node built on the **ESP32** microcontroller. The hardware fuses **infrared flame detection (`GPIO 34`, `< 2000`)**, **MQ-135 combustible gas/smoke sensing (`GPIO 32`, `> 1800`)**, and **DHT11 ambient temperature (`GPIO 13`, `>= 30.0 °C`)** into a 3-stage escalation alarm with local **SSD1306 OLED** telemetry (`128x64`).
 
@@ -46,3 +52,21 @@ python -m unittest discover -s tests -v
 ## Author & Portfolio
 
 * **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work-forest-fire) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  SENS["IR Flame + DHT11 + MQ-135"] --> FUSE["3-Stage Voting Engine<br/>(0/1/2/3 Channels)"]
+  FUSE --> OLED["SSD1306 OLED Display"]
+  FUSE -->|"Stage 1..3"| ALM["3-Color LED + Piezo Interlock"]
+```
+
+## Governance, Decisions & Dual-Forge Mirror
+
+* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
+* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
+* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+
