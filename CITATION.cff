@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Autonomous Multi-Sensor ESP32 Forest Fire Early Warning Node"
+message: "If you reference this engineering architecture or verification suite, please cite it as below."
+type: software
+authors:
+  - family-names: "Prakosa"
+    given-names: "Oktafian Bayu"
+    email: "ooktafian77@gmail.com"
+repository-code: "https://github.com/oktafianbp/esp32-forest-fire-early-warning"
+date-released: "2026-12-06"
+license: "MIT"
