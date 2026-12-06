@@ -70,3 +70,25 @@ flowchart LR
 * **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
 * **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
 
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Run `python -m unittest discover -s tests -v` to verify 3-stage IR flame, MQ-135 smoke, and DHT11 escalation logic.
+2. Open [Colab 05 ROC Optimizer](https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb) to reproduce precision-recall curves.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb)
+
+## 2. How-To Guides
+
+- Copy `firmware/secrets.h.example` before flashing Wi-Fi telemetry nodes.
+- Include calibrated `firmware/fire_fusion_thresholds.h` thresholds (`>= 30.0 C`, `MQ-135 > 1800`, `IR < 2000`).
+
+## 3. Reference
+
+- `firmware/fire_fusion_thresholds.h` (Colab-calibrated C99 macro header)
+- `tests/test_alarm_state_machine.py`
+## 4. Explanation
+
+Single-sensor optical flame or gas modules produce frequent false alarms in outdoor air; combining 2-of-3 multi-sensor votes cuts spurious buzzer triggers while preserving fast heat escalation.
+<!-- DIATAXIS_V7_END -->
