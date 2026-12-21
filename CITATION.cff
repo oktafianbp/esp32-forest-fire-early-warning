@@ -1,11 +1,13 @@
 cff-version: 1.2.0
 title: "Autonomous Multi-Sensor ESP32 Forest Fire Early Warning Node"
-message: "If you reference this engineering architecture or verification suite, please cite it as below."
+message: "If you reference this engineering architecture or verification suite, please cite this metadata."
 type: software
 authors:
   - family-names: "Prakosa"
     given-names: "Oktafian Bayu"
     email: "ooktafian77@gmail.com"
 repository-code: "https://github.com/oktafianbp/esp32-forest-fire-early-warning"
-date-released: "2026-12-06"
+url: "https://oktafianbp.github.io/projects/forest-fire-ews/"
+date-released: "2026-12-21"
 license: "MIT"
+abstract: "Standalone ESP32 multi-sensor fire early warning hardware fusing IR flame (< 2000), MQ-135 smoke/gas (> 1800), and DHT11 temperature (>= 30.0 °C) into a 3-stage escalation alarm with SSD1306 OLED telemetry and ROC calibration lab."

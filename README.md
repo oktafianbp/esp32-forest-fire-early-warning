@@ -7,28 +7,43 @@
 # ESP32 Multi-Sensor Forest Fire Early Warning Hardware
 
 [![Multi-Sensor Fusion Alarm CI](https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/workflows/ci.yml)
-[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#work-forest-fire)
+[![Interactive Portfolio](https://img.shields.io/badge/Portfolio_Case_Study-oktafianbp.github.io-0B5D4E)](https://oktafianbp.github.io/projects/forest-fire-ews/)
 
-Standalone embedded fire early warning node built on the **ESP32** microcontroller. The hardware fuses **infrared flame detection (`GPIO 34`, `< 2000`)**, **MQ-135 combustible gas/smoke sensing (`GPIO 32`, `> 1800`)**, and **DHT11 ambient temperature (`GPIO 13`, `>= 30.0 °C`)** into a 3-stage escalation alarm with local **SSD1306 OLED** telemetry (`128x64`).
+## 10-Second Executive Summary
+
+Standalone embedded fire early warning node built on the **ESP32** microcontroller. The hardware fuses **infrared flame detection (`GPIO 34`, `< 2000`)**, **MQ-135 combustible gas/smoke sensing (`GPIO 32`, `> 1800`)**, and **DHT11 ambient temperature (`GPIO 13`, `>= 30.0 °C`)** into a 3-stage escalation alarm with local **SSD1306 OLED** telemetry (`128x64`) and deterministic unit-tested voting logic.
+
+* **Live Case Study & Lab:** [Project Case Study](https://oktafianbp.github.io/projects/forest-fire-ews/) · [Zero-Login Colab Lab 05 ROC Report](https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/)
 
 ![3-Stage Multi-Sensor Fusion Escalation Matrix](docs/3stage_escalation_matrix.svg)
 
-## Hardware Architecture & Prototype Build
+---
+
+## 1. Hardware Architecture & Prototype Build
 
 ![Circuit schematic](assets/schematic.jpeg)
 
 ![Final hardware build](assets/hardware_final.jpeg)
 
-## 3-Stage Alarm & Interlock Logic
+### Engineering Decisions & Trade-Offs
 
-| Threat Level | Abnormal Channels | Firmware Thresholds (`EWS_Kebakaran_Hutan.ino`) | Hardware Output |
+* **3-Stage Multi-Sensor Voting vs Single-Channel Alarm:** Outdoor smoke or sunlit reflections cause frequent false positives on standalone IR flame or MQ-135 sensors. Requiring 2-of-3 corroborated channels for Pre-Alarm and 3-of-3 for Fire Confirmed cuts nuisance sirens while maintaining immediate Stage 1 visual advisory.
+* **Local OLED + Piezo Autonomy:** Operating independently of Wi-Fi backhaul guarantees deterministic hazard annunciation in remote forestry deployments.
+
+---
+
+## 2. Reconciled Thresholds & Verified Test Results
+
+| Threat Level | Abnormal Channels | Firmware Thresholds (`EWS_Kebakaran_Hutan.ino`) | Verified Hardware Output |
 | :--- | :---: | :--- | :--- |
 | **Stage 0: Normal** | `0` | `IR >= 2000`, `MQ-135 <= 1800`, `Temp < 30.0 °C` | Green LED (`GPIO 2`), OLED telemetry refresh |
 | **Stage 1: Advisory** | `1` | Single anomalous sensor channel | Yellow LED (`GPIO 4`) + short buzzer pulse (`GPIO 23`) |
 | **Stage 2: Pre-Alarm** | `2` | Two corroborated channels | Red LED (`GPIO 15`) + longer warning beep |
 | **Stage 3: Fire Confirmed** | `3` | IR `< 2000` + Gas `> 1800` + Temp `>= 30.0 °C` | Continuous full alarm + latched OLED hazard screen |
 
-## Repository Layout & Automated CI Verification
+---
+
+## 3. Repository Layout & Automated CI Verification
 
 ```text
 esp32-forest-fire-early-warning/
@@ -51,7 +66,7 @@ python -m unittest discover -s tests -v
 
 ## Author & Portfolio
 
-* **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio](https://oktafianbp.github.io/#work-forest-fire) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
+* **Oktafian Bayu Prakosa, S.T.** ([Project Case Study](https://oktafianbp.github.io/projects/forest-fire-ews/) · [Zero-Login Lab 05](https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/) · [LinkedIn](https://www.linkedin.com/in/oktafianbp/))
 
 ---
 
@@ -73,22 +88,25 @@ flowchart LR
 <!-- DIATAXIS_V7_START -->
 ---
 
-## 1. Tutorial (Quickstart)
+## 4. Documentation Map (Diataxis)
+
+### Tutorial (Quickstart)
 
 1. Run `python -m unittest discover -s tests -v` to verify 3-stage IR flame, MQ-135 smoke, and DHT11 escalation logic.
 2. Open [Colab 05 ROC Optimizer](https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb) to reproduce precision-recall curves.
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb)
 
-## 2. How-To Guides
+### How-To Guides
 
 - Copy `firmware/secrets.h.example` before flashing Wi-Fi telemetry nodes.
-- Include calibrated `firmware/fire_fusion_thresholds.h` thresholds (`>= 30.0 C`, `MQ-135 > 1800`, `IR < 2000`).
+- Include calibrated `firmware/fire_fusion_thresholds.h` thresholds (`>= 30.0 °C`, `MQ-135 > 1800`, `IR < 2000`).
 
-## 3. Reference
+### Reference
 
 - `firmware/fire_fusion_thresholds.h` (Colab-calibrated C99 macro header)
 - `tests/test_alarm_state_machine.py`
-## 4. Explanation
+
+### Explanation
 
 Single-sensor optical flame or gas modules produce frequent false alarms in outdoor air; combining 2-of-3 multi-sensor votes cuts spurious buzzer triggers while preserving fast heat escalation.
 <!-- DIATAXIS_V7_END -->
