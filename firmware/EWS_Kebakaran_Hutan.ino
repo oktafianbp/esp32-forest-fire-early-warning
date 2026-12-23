@@ -3,8 +3,8 @@
   Sistem EWS (Early Warning System) Kebakaran Hutan
   -------------------------------------------------------------------------
   Tugas Akhir - Sistem Mitigasi Bencana
-  Muhammad Daffa Aqil   (21524008)
-  Oktafian Bayu Prakosa (21524065)
+  Muhammad Daffa Aqil
+  Oktafian Bayu Prakosa
 
   Deskripsi:
   Sistem mendeteksi tanda-tanda awal kebakaran hutan menggunakan 3 sensor:
