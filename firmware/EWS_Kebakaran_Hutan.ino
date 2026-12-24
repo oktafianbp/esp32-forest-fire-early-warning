@@ -1,30 +1,7 @@
 /*
-  =========================================================================
   Sistem EWS (Early Warning System) Kebakaran Hutan
-  -------------------------------------------------------------------------
-  Tugas Akhir - Sistem Mitigasi Bencana
-  Muhammad Daffa Aqil
-  Oktafian Bayu Prakosa
-
-  Deskripsi:
-  Sistem mendeteksi tanda-tanda awal kebakaran hutan menggunakan 3 sensor:
-    - Flame Sensor  -> mendeteksi keberadaan api (radiasi inframerah)
-    - DHT11         -> memantau suhu & kelembaban udara
-    - MQ-135        -> mendeteksi gas berbahaya (CO/CO2)
-  Data diproses oleh ESP32, ditampilkan di OLED, dan memicu LED + buzzer
-  sebagai peringatan lokal. (Integrasi IoT/Blynk dapat ditambahkan di
-  bagian TODO di bawah.)
-
-  PERBAIKAN dari draft sebelumnya:
-  1. Menambahkan #include <Adafruit_GFX.h> (wajib untuk Adafruit_SSD1306).
-  2. Memperbaiki display.begin(...) - konstanta SSD1306_BLACK tidak valid,
-     diganti dengan SSD1306_SWITCHCAPVCC (mode power OLED yang benar).
-  3. Menambahkan reset eksplisit buzzer (noTone) saat kondisi normal agar
-     tidak ada nada yang "menggantung" dari tone() sebelumnya.
-  4. Menambahkan komentar kalibrasi ambang batas (threshold) supaya lebih
-     mudah disesuaikan dengan kondisi lingkungan nyata.
-  5. Merapikan penamaan variabel & urutan kode agar konsisten.
-  =========================================================================
+  Tugas Akhir - Sistem Mitigasi Bencana (Muhammad Daffa Aqil & Oktafian Bayu Prakosa)
+  3-sensor local fusion: IR Flame (GPIO 34), DHT11 (GPIO 13), MQ-135 (GPIO 32) -> SSD1306 OLED + 3 LEDs + Buzzer.
 */
 
 #include <Wire.h>
